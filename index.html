@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doughnut Heaven - โดนัทสวรรค์</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Kanit:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink:    #E84393;
+    --deep:    #8B1A4A;
+    --cream:   #FFF5F0;
+    --sugar:   #FFD6E7;
+    --choco:   #3D1A0F;
+    --caramel: #C96B2B;
+    --mint:    #2EC4A9;
+    --gold:    #F5C842;
+    --white:   #FFFFFF;
+    --text:    #2A0A14;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Kanit', sans-serif;
+    background: var(--choco);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    background: linear-gradient(135deg, #1a0808 0%, #3D1A0F 60%, #5a2010 100%);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    border-bottom: 2px solid var(--pink);
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+    background: radial-gradient(circle, #f7c6de 30%, var(--pink) 70%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 0 16px rgba(232,67,147,0.6);
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); box-shadow: 0 0 16px rgba(232,67,147,0.6); }
+    50%      { transform: scale(1.08); box-shadow: 0 0 28px rgba(232,67,147,0.9); }
+  }
+
+  .logo-text {
+    line-height: 1;
+  }
+
+  .logo-text .brand {
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    color: var(--pink);
+    text-shadow: 0 0 12px rgba(232,67,147,0.5);
+  }
+
+  .logo-text .sub {
+    font-size: 11px;
+    color: var(--sugar);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #e8c4d0;
+    font-weight: 400;
+    font-size: 14px;
+    transition: color .2s;
+    letter-spacing: .5px;
+  }
+
+  .nav-links a:hover { color: var(--pink); }
+
+  .nav-links .active a {
+    color: var(--pink);
+    border-bottom: 2px solid var(--pink);
+    padding-bottom: 2px;
+  }
+
+  .btn-order-nav {
+    background: linear-gradient(135deg, var(--pink), #c02070);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 14px rgba(232,67,147,0.45);
+    white-space: nowrap;
+  }
+
+  .btn-order-nav:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(232,67,147,0.65);
+  }
+
+  /* ===== DRIP HERO ===== */
+  .hero {
+    background: linear-gradient(170deg, #1a0808 0%, #3D1A0F 45%, #5a1a20 100%);
+    padding: 60px 60px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(232,67,147,.12) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 80% 20%, rgba(201,107,43,.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* drip SVG top */
+  .drip-top {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 60px;
+    overflow: hidden;
+  }
+
+  .hero-title-script {
+    font-family: 'Dancing Script', cursive;
+    font-size: 52px;
+    color: var(--pink);
+    text-shadow: 0 0 20px rgba(232,67,147,.5);
+    margin-bottom: 4px;
+  }
+
+  .hero-title-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 20px;
+    text-shadow: 2px 4px 18px rgba(0,0,0,0.5);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: #d4a0b8;
+    margin-bottom: 36px;
+    letter-spacing: 1px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink), #c02070);
+    color: white;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(232,67,147,.5);
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(232,67,147,.7); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--pink);
+    border: 2px solid var(--pink);
+    padding: 13px 32px;
+    border-radius: 50px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+
+  .btn-secondary:hover { background: var(--pink); color: white; }
+
+  /* floating donuts */
+  .floating-donuts {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+  }
+
+  .float-donut {
+    width: 110px;
+    height: 110px;
+    background: radial-gradient(circle at 35% 35%, #f9e, var(--pink));
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4), inset 0 -4px 12px rgba(0,0,0,0.2);
+    animation: float 3s ease-in-out infinite;
+    cursor: pointer;
+    transition: transform .2s;
+    font-size: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .float-donut:nth-child(2) { animation-delay: .5s; }
+  .float-donut:nth-child(3) { animation-delay: 1s; }
+  .float-donut:nth-child(4) { animation-delay: 1.5s; }
+
+  .float-donut:hover { transform: scale(1.12) rotate(-5deg); }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-14px); }
+  }
+
+  /* ===== STATS BAR ===== */
+  .stats-bar {
+    background: linear-gradient(90deg, #1a0808, var(--deep), #1a0808);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    border-top: 1px solid rgba(232,67,147,.3);
+    border-bottom: 1px solid rgba(232,67,147,.3);
+    flex-wrap: wrap;
+  }
+
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--pink);
+  }
+  .stat-label { font-size: 12px; color: #c8a0b4; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ===== MENU SECTION ===== */
+  .menu-section {
+    background: linear-gradient(180deg, #2a0e08 0%, #1a0808 100%);
+    padding: 60px 40px;
+  }
+
+  .section-header { text-align: center; margin-bottom: 40px; }
+
+  .section-script {
+    font-family: 'Dancing Script', cursive;
+    font-size: 36px;
+    color: var(--pink);
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+  }
+
+  /* filter tabs */
+  .filter-tabs {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .tab {
+    padding: 9px 24px;
+    border-radius: 50px;
+    border: 2px solid rgba(232,67,147,.3);
+    background: transparent;
+    color: #c8a0b4;
+    font-family: 'Kanit', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+  }
+
+  .tab:hover, .tab.active {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: white;
+    box-shadow: 0 4px 14px rgba(232,67,147,.4);
+  }
+
+  /* category row */
+  .cat-row {
+    margin-bottom: 50px;
+  }
+
+  .cat-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--pink);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(232,67,147,.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cat-label span { font-size: 20px; }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+  }
+
+  /* product card */
+  .card {
+    background: linear-gradient(160deg, #2e1010 0%, #1e0808 100%);
+    border: 1px solid rgba(232,67,147,.15);
+    border-radius: 18px;
+    padding: 20px 16px 16px;
+    text-align: center;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: -30%;
+    width: 160%;
+    height: 160%;
+    background: radial-gradient(circle, rgba(232,67,147,.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(232,67,147,.25);
+    border-color: rgba(232,67,147,.5);
+  }
+
+  .badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--gold);
+    color: var(--choco);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+
+  .badge.new { background: var(--mint); color: white; }
+  .badge.hot { background: #FF5F3A; color: white; }
+
+  .card-img {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 14px;
+    font-size: 64px;
+    line-height: 100px;
+    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.5));
+    transition: transform .3s;
+  }
+
+  .card:hover .card-img { transform: rotate(-8deg) scale(1.12); }
+
+  .card-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #f0d0df;
+    margin-bottom: 6px;
+  }
+
+  .card-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--pink);
+    margin-bottom: 12px;
+  }
+
+  .card-price .unit {
+    font-family: 'Kanit', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #c8a0b4;
+    margin-left: 2px;
+  }
+
+  .btn-add {
+    width: 100%;
+    background: linear-gradient(135deg, var(--pink), #c02070);
+    color: white;
+    border: none;
+    padding: 9px 0;
+    border-radius: 50px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .2s, transform .15s;
+    box-shadow: 0 4px 12px rgba(232,67,147,.35);
+  }
+
+  .btn-add:hover { opacity: .88; transform: scale(.97); }
+  .btn-add:active { transform: scale(.93); }
+
+  /* ===== SPECIAL COMBO (right sidebar) ===== */
+  .menu-layout {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 30px;
+    align-items: start;
+  }
+
+  .combo-box {
+    background: linear-gradient(160deg, #5a1a10 0%, #3a0e0e 100%);
+    border: 2px solid var(--caramel);
+    border-radius: 22px;
+    padding: 24px 20px;
+    text-align: center;
+    position: sticky;
+    top: 88px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+
+  .combo-label {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .combo-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .combo-img {
+    font-size: 80px;
+    display: block;
+    margin: 10px auto;
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,0.5));
+    animation: float 2.8s ease-in-out infinite;
+  }
+
+  .combo-desc {
+    font-size: 13px;
+    color: #d4a090;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .combo-old-price {
+    font-size: 14px;
+    color: #a08080;
+    text-decoration: line-through;
+    margin-bottom: 2px;
+  }
+
+  .combo-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .combo-price small {
+    font-family: 'Kanit', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .btn-order-combo {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold), #d4a010);
+    color: var(--choco);
+    border: none;
+    padding: 13px 0;
+    border-radius: 50px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(245,200,66,.4);
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .btn-order-combo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(245,200,66,.6);
+  }
+
+  .combo-items {
+    margin: 14px 0;
+    text-align: left;
+  }
+
+  .combo-item-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    font-size: 13px;
+    color: #d4b0c0;
+  }
+
+  .combo-item-row .ci { font-size: 20px; }
+
+  /* ===== TOAST ===== */
+  #toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, var(--pink), #c02070);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(232,67,147,.5);
+    z-index: 9999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all .35s cubic-bezier(.34,1.56,.64,1);
+    pointer-events: none;
+    font-family: 'Kanit', sans-serif;
+  }
+
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ===== CART INDICATOR ===== */
+  #cart-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background: linear-gradient(135deg, var(--pink), #c02070);
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 50px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 9998;
+    box-shadow: 0 6px 20px rgba(232,67,147,.5);
+    transition: transform .2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  #cart-btn:hover { transform: scale(1.05); }
+
+  .cart-count {
+    background: white;
+    color: var(--pink);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  /* ===== CART PANEL ===== */
+  #cart-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    justify-content: flex-end;
+    pointer-events: none;
+  }
+
+  #cart-panel.open { pointer-events: all; }
+
+  #cart-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0);
+    transition: background .3s;
+  }
+
+  #cart-panel.open #cart-overlay { background: rgba(0,0,0,0.6); }
+
+  #cart-drawer {
+    position: relative;
+    width: 360px;
+    max-width: 100vw;
+    height: 100%;
+    background: linear-gradient(160deg, #2a0e10 0%, #1a0808 100%);
+    border-left: 2px solid var(--pink);
+    padding: 30px 24px;
+    transform: translateX(100%);
+    transition: transform .35s cubic-bezier(.4,0,.2,1);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #cart-panel.open #cart-drawer { transform: translateX(0); }
+
+  .cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .cart-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .close-cart {
+    background: rgba(232,67,147,.15);
+    border: none;
+    color: var(--pink);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background .2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: monospace;
+  }
+
+  .close-cart:hover { background: rgba(232,67,147,.3); }
+
+  .cart-items { flex: 1; }
+
+  .cart-item-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+
+  .ci-icon { font-size: 36px; }
+
+  .ci-info { flex: 1; }
+  .ci-name { font-size: 14px; color: #f0d0df; font-weight: 600; }
+  .ci-price { font-size: 13px; color: var(--pink); }
+
+  .ci-qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .qty-btn {
+    width: 26px;
+    height: 26px;
+    background: rgba(232,67,147,.15);
+    border: 1px solid rgba(232,67,147,.3);
+    border-radius: 50%;
+    color: var(--pink);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: monospace;
+    transition: background .15s;
+  }
+
+  .qty-btn:hover { background: rgba(232,67,147,.3); }
+
+  .qty-num { font-weight: 700; color: white; font-size: 15px; min-width: 20px; text-align: center; }
+
+  .cart-empty { text-align: center; padding: 60px 0; color: #a08090; }
+  .cart-empty .big { font-size: 60px; display: block; margin-bottom: 16px; }
+
+  .cart-footer {
+    padding-top: 20px;
+    border-top: 1px solid rgba(232,67,147,.2);
+  }
+
+  .cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .cart-total-label { font-size: 16px; color: #d4a0b8; }
+  .cart-total-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .btn-checkout {
+    width: 100%;
+    background: linear-gradient(135deg, var(--pink), #c02070);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 50px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(232,67,147,.45);
+    transition: transform .2s;
+  }
+
+  .btn-checkout:hover { transform: translateY(-2px); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #0e0404;
+    padding: 40px;
+    text-align: center;
+    border-top: 2px solid rgba(232,67,147,.2);
+  }
+
+  .footer-brand {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    color: var(--pink);
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .footer-text { font-size: 13px; color: #807080; }
+
+  .footer-social {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin: 18px 0;
+  }
+
+  .social-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(232,67,147,.3);
+    background: rgba(232,67,147,.08);
+    color: var(--pink);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .2s;
+  }
+
+  .social-btn:hover { background: rgba(232,67,147,.25); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .menu-layout { grid-template-columns: 1fr; }
+    .combo-box { position: static; margin-bottom: 30px; }
+    .hero-title-main { font-size: 48px; }
+    nav { padding: 0 20px; }
+    .nav-links { gap: 14px; }
+    .stats-bar { gap: 24px; }
+  }
+
+  @media (max-width: 600px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero { padding: 40px 20px 60px; }
+    .hero-title-main { font-size: 38px; }
+    .hero-title-script { font-size: 36px; }
+    .menu-section { padding: 40px 20px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-icon">🍩</div>
+    <div class="logo-text">
+      <div class="brand">Doughnut Heaven</div>
+      <div class="sub">Artisan Donuts · Since 2020</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">หน้าแรก</a></li>
+    <li class="active"><a href="#">เมนู</a></li>
+    <li><a href="#">เรื่องราวของเรา</a></li>
+    <li><a href="#">สั่งพิเศษ</a></li>
+    <li><a href="#">ออเดอร์</a></li>
+    <li><a href="#">ติดต่อ</a></li>
+  </ul>
+  <button class="btn-order-nav" onclick="openCart()">🛒 สั่งตอนนี้</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-title-script">Our Artisan</div>
+  <h1 class="hero-title-main">Donut Menu</h1>
+  <p class="hero-sub">กลมเกลียว หอมหวาน ทำสดทุกวัน — ส่งตรงถึงมือคุณ</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.querySelector('.menu-section').scrollIntoView({behavior:'smooth'})">🍩 ดูเมนูทั้งหมด</button>
+    <button class="btn-secondary">📞 สั่งผ่านไลน์</button>
+  </div>
+  <div class="floating-donuts">
+    <div class="float-donut">🍩</div>
+    <div class="float-donut">🧁</div>
+    <div class="float-donut">🍩</div>
+    <div class="float-donut">🎂</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">30+</div>
+    <div class="stat-label">รสชาติ</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4.9★</div>
+    <div class="stat-label">คะแนนเฉลี่ย</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">5K+</div>
+    <div class="stat-label">ลูกค้าประจำ</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">Daily</div>
+    <div class="stat-label">ทำสดทุกวัน</div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section">
+  <div class="section-header">
+    <span class="section-script">เลือกรสชาติที่ชอบ</span>
+    <h2 class="section-title">เมนูโดนัท</h2>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="tab active" onclick="filterCat('all',this)">ทั้งหมด</button>
+    <button class="tab" onclick="filterCat('classic',this)">Classic Glazed</button>
+    <button class="tab" onclick="filterCat('premium',this)">Premium</button>
+    <button class="tab" onclick="filterCat('seasonal',this)">Seasonal</button>
+    <button class="tab" onclick="filterCat('mochi',this)">Mochi Donut</button>
+    <button class="tab" onclick="filterCat('drink',this)">เครื่องดื่ม</button>
+  </div>
+
+  <div class="menu-layout">
+    <!-- LEFT: PRODUCT ROWS -->
+    <div id="product-area">
+
+      <!-- Classic Glazed -->
+      <div class="cat-row" data-cat="classic">
+        <div class="cat-label"><span>✨</span> Classic Glazed</div>
+        <div class="product-grid">
+          <div class="card" onclick="addToCart('Glazed Original','🍩',49)">
+            <div class="card-img">🍩</div>
+            <div class="card-name">Glazed Original</div>
+            <div class="card-price">฿49<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+          <div class="card" onclick="addToCart('Chocolate Glazed','🍫',55)">
+            <div class="badge hot">HOT</div>
+            <div class="card-img">🍫</div>
+            <div class="card-name">Chocolate Glazed</div>
+            <div class="card-price">฿55<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+          <div class="card" onclick="addToCart('Strawberry Glazed','🍓',55)">
+            <div class="card-img">🍓</div>
+            <div class="card-name">Strawberry Glazed</div>
+            <div class="card-price">฿55<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+          <div class="card" onclick="addToCart('Vanilla Dream','🍦',55)">
+            <div class="card-img">🍦</div>
+            <div class="card-name">Vanilla Dream</div>
+            <div class="card-price">฿55<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+          <div class="card" onclick="addToCart('Maple Bacon','🥓',69)">
+            <div class="badge">BEST</div>
+            <div class="card-img">🥓</div>
+            <div class="card-name">Maple Bacon</div>
+            <div class="card-price">฿69<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Premium -->
+      <div class="cat-row" data-cat="premium">
+        <div class="cat-label"><span>👑</span> Premium Collection</div>
+        <div class="product-grid">
+          <div class="card" onclick="addToCart('Matcha Luxury','🍵',89)">
+            <div class="badge">TOP</div>
+            <div class="card-img">🍵</div>
+            <div class="card-name">Matcha Luxury</div>
+            <div class="card-price">฿89<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+          <div class="card" onclick="addToCart('Gold Caramel','⭐',95)">
+            <div class="card-img">⭐</div>
+            <div class="card-name">Gold Caramel</div>
+            <div class="card-price">฿95<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+          <div class="card" onclick="addToCart('Blueberry Cheesecake','🫐',89)">
+            <div class="card-img">🫐</div>
+            <div class="card-name">Blueberry Cheesecake</div>
+            <div class="card-price">฿89<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+          <div class="card" onclick="addToCart('Oreo Crumble','🖤',85)">
+            <div class="badge hot">HOT</div>
+            <div class="card-img">🖤</div>
+            <div class="card-name">Oreo Crumble</div>
+            <div class="card-price">฿85<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+          <div class="card" onclick="addToCart('Lemon Zest','🍋',79)">
+            <div class="card-img">🍋</div>
+            <div class="card-name">Lemon Zest</div>
+            <div class="card-price">฿79<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seasonal -->
+      <div class="cat-row" data-cat="seasonal">
+        <div class="cat-label"><span>🌸</span> Seasonal Special</div>
+        <div class="product-grid">
+          <div class="card" onclick="addToCart('Sakura Blossom','🌸',99)">
+            <div class="badge new">NEW</div>
+            <div class="card-img">🌸</div>
+            <div class="card-name">Sakura Blossom</div>
+            <div class="card-price">฿99<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+          <div class="card" onclick="addToCart('Mango Tango','🥭',89)">
+            <div class="badge new">NEW</div>
+            <div class="card-img">🥭</div>
+            <div class="card-name">Mango Tango</div>
+            <div class="card-price">฿89<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+          <div class="card" onclick="addToCart('Passion Fruit','🍊',85)">
+            <div class="card-img">🍊</div>
+            <div class="card-name">Passion Fruit</div>
+            <div class="card-price">฿85<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+          <div class="card" onclick="addToCart('Coconut Tropical','🥥',79)">
+            <div class="card-img">🥥</div>
+            <div class="card-name">Coconut Tropical</div>
+            <div class="card-price">฿79<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mochi -->
+      <div class="cat-row" data-cat="mochi">
+        <div class="cat-label"><span>🌙</span> Mochi Donut</div>
+        <div class="product-grid">
+          <div class="card" onclick="addToCart('Mochi Original','🌙',65)">
+            <div class="badge">SOFT</div>
+            <div class="card-img">🌙</div>
+            <div class="card-name">Mochi Original</div>
+            <div class="card-price">฿65<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+          <div class="card" onclick="addToCart('Mochi Matcha','🟢',75)">
+            <div class="card-img">🟢</div>
+            <div class="card-name">Mochi Matcha</div>
+            <div class="card-price">฿75<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+          <div class="card" onclick="addToCart('Mochi Taro','🟣',75)">
+            <div class="badge new">NEW</div>
+            <div class="card-img">🟣</div>
+            <div class="card-name">Mochi Taro</div>
+            <div class="card-price">฿75<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+          <div class="card" onclick="addToCart('Mochi Berry','🍇',75)">
+            <div class="card-img">🍇</div>
+            <div class="card-name">Mochi Berry</div>
+            <div class="card-price">฿75<span class="unit">/ ชิ้น</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drinks -->
+      <div class="cat-row" data-cat="drink">
+        <div class="cat-label"><span>☕</span> เครื่องดื่ม</div>
+        <div class="product-grid">
+          <div class="card" onclick="addToCart('Donut Latte','☕',75)">
+            <div class="card-img">☕</div>
+            <div class="card-name">Donut Latte</div>
+            <div class="card-price">฿75<span class="unit">/ แก้ว</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+          <div class="card" onclick="addToCart('Strawberry Shake','🥤',85)">
+            <div class="badge hot">HOT</div>
+            <div class="card-img">🥤</div>
+            <div class="card-name">Strawberry Shake</div>
+            <div class="card-price">฿85<span class="unit">/ แก้ว</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+          <div class="card" onclick="addToCart('Matcha Latte','🍵',79)">
+            <div class="card-img">🍵</div>
+            <div class="card-name">Matcha Latte</div>
+            <div class="card-price">฿79<span class="unit">/ แก้ว</span></div>
+            <button class="btn-add">+ เพิ่มในตะกร้า</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /#product-area -->
+
+    <!-- RIGHT: COMBO BOX -->
+    <aside>
+      <div class="combo-box">
+        <span class="combo-label">Special</span>
+        <div class="combo-title">Combo</div>
+        <span class="combo-img">🍩</span>
+        <div class="combo-desc">โดนัท 6 ชิ้น คละรส<br>+ เครื่องดื่ม 1 แก้ว</div>
+        <div class="combo-items">
+          <div class="combo-item-row"><span class="ci">🍩</span>Glazed × 2</div>
+          <div class="combo-item-row"><span class="ci">🍫</span>Chocolate × 2</div>
+          <div class="combo-item-row"><span class="ci">🍓</span>Strawberry × 2</div>
+          <div class="combo-item-row"><span class="ci">☕</span>Donut Latte × 1</div>
+        </div>
+        <div class="combo-old-price">฿399</div>
+        <div class="combo-price"><small>฿</small>299</div>
+        <button class="btn-order-combo" onclick="addToCart('Special Combo 6 ชิ้น','🍩',299)">🛒 สั่งคอมโบนี้</button>
+      </div>
+
+      <!-- Mini combo 2 -->
+      <div class="combo-box" style="margin-top:20px; border-color: var(--mint);">
+        <span class="combo-label" style="color:var(--mint);">Box Set</span>
+        <div class="combo-title" style="font-size:28px;">Party Box</div>
+        <span style="font-size:64px;display:block;margin:10px 0;">🎉</span>
+        <div class="combo-desc">โดนัท 12 ชิ้น คละรส<br>+ เครื่องดื่ม 2 แก้ว<br>เหมาะสำหรับปาร์ตี้</div>
+        <div class="combo-old-price">฿750</div>
+        <div class="combo-price" style="color:var(--mint);"><small>฿</small>549</div>
+        <button class="btn-order-combo" style="background:linear-gradient(135deg,var(--mint),#1a9a82);box-shadow:0 4px 16px rgba(46,196,169,.4);" onclick="addToCart('Party Box 12 ชิ้น','🎉',549)">🎉 สั่ง Party Box</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">Doughnut Heaven 🍩</span>
+  <div class="footer-social">
+    <button class="social-btn" title="Facebook">f</button>
+    <button class="social-btn" title="Instagram">📷</button>
+    <button class="social-btn" title="LINE">L</button>
+    <button class="social-btn" title="TikTok">♪</button>
+  </div>
+  <p class="footer-text">📍 Rayong, Thailand &nbsp;|&nbsp; 📞 098-765-4321 &nbsp;|&nbsp; ทำสดทุกวัน 07:00–20:00</p>
+  <p class="footer-text" style="margin-top:8px;">© 2026 Doughnut Heaven. All rights reserved.</p>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">🍩 เพิ่มในตะกร้าแล้ว!</div>
+
+<!-- CART BUTTON -->
+<button id="cart-btn" onclick="openCart()">
+  🛒 ตะกร้า
+  <span class="cart-count" id="cart-count-badge">0</span>
+</button>
+
+<!-- CART PANEL -->
+<div id="cart-panel">
+  <div id="cart-overlay" onclick="closeCart()"></div>
+  <div id="cart-drawer">
+    <div class="cart-header">
+      <div class="cart-title">🛒 ตะกร้าของฉัน</div>
+      <button class="close-cart" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items-list">
+      <div class="cart-empty">
+        <span class="big">🍩</span>
+        ยังไม่มีสินค้าในตะกร้า<br>
+        <small>เลือกโดนัทที่ชอบได้เลย!</small>
+      </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total-row">
+        <span class="cart-total-label">รวมทั้งหมด</span>
+        <span class="cart-total-val" id="cart-total-val">฿0</span>
+      </div>
+      <button class="btn-checkout" onclick="checkout()">💳 ชำระเงิน</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== CART STATE =====
+  let cart = [];
+
+  function addToCart(name, icon, price) {
+    const existing = cart.find(i => i.name === name);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ name, icon, price, qty: 1 });
+    }
+    renderCart();
+    showToast(`${icon} ${name} เพิ่มในตะกร้าแล้ว!`);
+  }
+
+  function renderCart() {
+    const list = document.getElementById('cart-items-list');
+    const footer = document.getElementById('cart-footer');
+    const badge = document.getElementById('cart-count-badge');
+    const totalEl = document.getElementById('cart-total-val');
+
+    const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+    const totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+    badge.textContent = totalQty;
+
+    if (cart.length === 0) {
+      list.innerHTML = `<div class="cart-empty"><span class="big">🍩</span>ยังไม่มีสินค้าในตะกร้า<br><small>เลือกโดนัทที่ชอบได้เลย!</small></div>`;
+      footer.style.display = 'none';
+      return;
+    }
+
+    footer.style.display = 'block';
+    totalEl.textContent = `฿${totalPrice.toLocaleString()}`;
+
+    list.innerHTML = cart.map((item, idx) => `
+      <div class="cart-item-row">
+        <span class="ci-icon">${item.icon}</span>
+        <div class="ci-info">
+          <div class="ci-name">${item.name}</div>
+          <div class="ci-price">฿${(item.price * item.qty).toLocaleString()}</div>
+        </div>
+        <div class="ci-qty">
+          <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function changeQty(idx, delta) {
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    renderCart();
+  }
+
+  function openCart() {
+    document.getElementById('cart-panel').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    document.getElementById('cart-panel').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function checkout() {
+    if (cart.length === 0) return;
+    const total = cart.reduce((s,i) => s + i.price*i.qty, 0);
+    alert(`🍩 ขอบคุณที่สั่งซื้อ!\n\nยอดรวม: ฿${total.toLocaleString()}\nเราจะจัดส่งให้เร็วที่สุด 🚀`);
+    cart = [];
+    renderCart();
+    closeCart();
+  }
+
+  // ===== TOAST =====
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // ===== FILTER =====
+  function filterCat(cat, btn) {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.cat-row').forEach(row => {
+      if (cat === 'all' || row.dataset.cat === cat) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>
